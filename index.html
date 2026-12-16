@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3070b3" />
+    <meta
+      name="description"
+      content="Parabol — Intuition-first interactive study studios, visual labs & past-exam mastery for TUM Garching AI and Computer Science courses."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Parabol · TUM Garching Interactive Study Studios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #faf9f5;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f2f0e8;
+        --ink-primary: #141413;
+        --ink-secondary: #52514d;
+        --ink-muted: #787772;
+        --tum-blue: #3070b3;
+        --tum-blue-dark: #1d4e89;
+        --tum-blue-soft: rgba(48, 112, 179, 0.085);
+        --border-subtle: rgba(20, 20, 19, 0.08);
+        --border-strong: rgba(20, 20, 19, 0.16);
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg-page);
+        color: var(--ink-primary);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      header {
+        border-bottom: 1px solid var(--border-subtle);
+        background: rgba(250, 249, 245, 0.88);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 0;
+        gap: 1rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: var(--ink-primary);
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .tum-chip {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--tum-blue-dark);
+        background: var(--tum-blue-soft);
+        padding: 0.24rem 0.65rem;
+        border-radius: 999px;
+      }
+      .hero {
+        padding: 4.2rem 0 3.2rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--tum-blue);
+        margin-bottom: 1.1rem;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Newsreader", Georgia, serif;
+        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        max-width: 700px;
+      }
+      .lead {
+        margin: 1.15rem 0 0;
+        max-width: 620px;
+        font-size: 1.03rem;
+        color: var(--ink-secondary);
+      }
+      .courses {
+        padding: 3rem 0 4rem;
+      }
+      .sec-lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--tum-blue);
+        margin-bottom: 1.15rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.55rem 1.65rem;
+        border-radius: 18px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        a.card:hover {
+          border-color: var(--tum-blue);
+          transform: translateY(-2px);
+          box-shadow: 0 12px 30px rgba(20, 20, 19, 0.06);
+        }
+      }
+      .card.planned {
+        border-style: dashed;
+        background: transparent;
+        opacity: 0.82;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--tum-blue-dark);
+        background: var(--tum-blue-soft);
+        padding: 0.18rem 0.6rem;
+        border-radius: 999px;
+      }
+      .card h2 {
+        margin: 0;
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-secondary);
+        flex: 1;
+      }
+      .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        color: var(--ink-muted);
+      }
+      .cta {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--tum-blue);
+      }
+      footer {
+        border-top: 1px solid var(--border-subtle);
+        padding: 2rem 0 2.5rem;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="p-hub-g" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3070b3" />
+                <stop offset="100%" stop-color="#1a4578" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="8.5" fill="url(#p-hub-g)" />
+            <line x1="9.5" y1="22.8" x2="22.5" y2="22.8" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M 11 7.5 Q 16 25.5 21 7.5" stroke="#ffffff" stroke-opacity="0.48" stroke-width="1.65" stroke-linecap="round" />
+            <path d="M 6.5 7.5 Q 16 38.1 25.5 7.5" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" />
+            <circle cx="16" cy="22.8" r="3.9" fill="#ffffff" fill-opacity="0.22" />
+            <circle cx="16" cy="22.8" r="2.15" fill="#ffffff" />
+          </svg>
+          <span>Parabol</span>
+        </a>
+        <span class="tum-chip">TUM Garching · Open Study Studios</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow">Inspired by the TUM MI Parabolrutsche &amp; Convex Geometry</div>
+          <h1>Interactive visual studios for TUM Garching exams.</h1>
+          <p class="lead">
+            Intuition-first lectures, live mathematical visualizations, 2018–2026 past-exam rubrics,
+            A4 crib-sheet builders, and exam-grounded AI tutors — free for every TUM student.
+          </p>
+        </div>
+      </section>
+
+      <section class="courses">
+        <div class="wrap">
+          <div class="sec-lbl">Available Course Studios</div>
+          <div class="grid">
+            <a class="card" href="./in2064/">
+              <div class="card-top">
+                <span class="code">IN2064 · Machine Learning</span>
+                <span class="meta">Prof. Günnemann</span>
+              </div>
+              <h2>Machine Learning Studio</h2>
+              <p>
+                All 9 exam modules, 11 interactive visual labs, 71 past-exam &amp; textbook
+                problems, 50 numbered formulas, 90-min Mock Exam Simulator, A4 Cheat Sheet Builder,
+                and an Exam-Grounded AI Tutor.
+              </p>
+              <span class="cta">Open IN2064 Studio →</span>
+            </a>
+
+            <a class="card" href="./i2dl/">
+              <div class="card-top">
+                <span class="code">IN2346 · I2DL</span>
+                <span class="meta">Prof. Nießner &amp; Leal-Taixé</span>
+              </div>
+              <h2>Introduction to Deep Learning</h2>
+              <p>
+                Comprehensive I2DL past-exam Q&amp;A, conceptual review bank, live presence, and
+                cross-device Google cloud progress sync.
+              </p>
+              <span class="cta">Open I2DL Studio →</span>
+            </a>
+
+            <div class="card planned">
+              <div class="card-top">
+                <span class="code">Upcoming · TUM Informatics</span>
+                <span class="meta">Roadmap</span>
+              </div>
+              <h2>Computer Vision / Reinforcement Learning</h2>
+              <p>
+                Next interactive visual studio built on the Parabol Astro 6 + Zod JSON engine.
+              </p>
+              <span class="meta">Planned for next semester</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>Parabol · Student-built interactive learning studios for TUM Garching</span>
+        <span>All course progress syncs independently under your Google account</span>
+      </div>
+    </footer>
+  </body>
+</html>
